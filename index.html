@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Sincronización en Tiempo Real</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            hover: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-dark-bg min-h-screen transition-colors duration-300">
+    <div class="container mx-auto px-4 py-8 max-w-2xl">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 dark:text-white">
+                📝 Mi To-Do List
+            </h1>
+            <button id="themeToggle" class="p-3 rounded-lg bg-white dark:bg-dark-card shadow-lg hover:shadow-xl transition-all duration-300">
+                <span class="text-2xl" id="themeIcon">🌙</span>
+            </button>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="bg-white dark:bg-dark-card rounded-2xl shadow-xl p-6 mb-6 transition-all duration-300">
+            <form id="addTaskForm" class="flex gap-3">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Añadir nueva tarea..." 
+                    class="flex-1 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-600 dark:bg-dark-hover dark:text-white focus:border-blue-500 dark:focus:border-blue-400 outline-none transition-colors"
+                    required
+                >
+                <button 
+                    type="submit" 
+                    class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                >
+                    Añadir
+                </button>
+            </form>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-lg text-center">
+                <div class="text-2xl font-bold text-blue-500" id="totalTasks">0</div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">Total</div>
+            </div>
+            <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-lg text-center">
+                <div class="text-2xl font-bold text-green-500" id="completedTasks">0</div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">Completadas</div>
+            </div>
+            <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-lg text-center">
+                <div class="text-2xl font-bold text-orange-500" id="pendingTasks">0</div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">Pendientes</div>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="bg-white dark:bg-dark-card rounded-2xl shadow-xl p-6 transition-all duration-300">
+            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Tareas</h2>
+            <div id="tasksList" class="space-y-3">
+                <!-- Tasks will be inserted here -->
+            </div>
+            <div id="emptyState" class="text-center py-12 text-gray-400 dark:text-gray-500 hidden">
+                <div class="text-6xl mb-4">📋</div>
+                <p class="text-lg">No hay tareas. ¡Añade una para empezar!</p>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="mt-6 text-center">
+            <div id="connectionStatus" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-dark-card text-sm">
+                <span class="w-2 h-2 rounded-full bg-gray-400" id="statusDot"></span>
+                <span class="text-gray-600 dark:text-gray-400" id="statusText">Conectando...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
